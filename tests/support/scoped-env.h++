@@ -62,8 +62,8 @@ public:
       ASSERT_EQ(MDBX_SUCCESS, mdbx_env_set_maxdbs(env_, max_dbs));
     }
     if (geo.size_lower >= 0 || geo.size_now >= 0 || geo.size_upper >= 0 || geo.pagesize > 0) {
-      ASSERT_EQ(MDBX_SUCCESS, mdbx_env_set_geometry(env_, geo.size_lower, geo.size_now, geo.size_upper,
-                                                    geo.growth_step, geo.shrink_threshold, geo.pagesize));
+      ASSERT_EQ(MDBX_SUCCESS, mdbx_env_set_geometry(env_, geo.size_lower, geo.size_now, geo.size_upper, geo.growth_step,
+                                                    geo.shrink_threshold, geo.pagesize));
     }
     ASSERT_EQ(MDBX_SUCCESS, mdbx_env_open(env_, pathname, flags, mode_value));
   }
