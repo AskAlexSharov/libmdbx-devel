@@ -1760,8 +1760,10 @@ add_definitions(-DMDBX_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config-cmake.h")
 
 # ######################################################################################################################
 
-if(MDBX_ENABLE_TESTS AND MDBX_BUILD_EXAMPLES)
-  add_subdirectory(examples)
+if(MDBX_ENABLE_TESTS)
+  if(MDBX_BUILD_EXAMPLES)
+    add_subdirectory(examples)
+  endif()
   #> dist-cutoff-begin
   include(cmake/testing.cmake)
   if(NOT MDBX_AMALGAMATED_SOURCE AND NOT_SUBPROJECT)
