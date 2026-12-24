@@ -1,0 +1,46 @@
+name: ci-macos-check-1224
+
+on:
+  push:
+    branches: [ci-check-1224]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          submodules: true
+      - name: prerequisites
+        run: |
+          brew install bash ninja doxygen
+          bash --version | head -n 1
+          sysctl -n machdep.cpu.brand_string hw.ncpu
+      - name: make check
+        run: make check
+      - name: make test-assertions
+        if: always()
+        run: make test-assertions
+      - name: stochastic 40m
+        if: always()
+        run: ./tests/stochastic.sh --skip-make --whole-duration 40m --probe-duration 120 --pagesize min --db-upto-mb 512 --taillog
+      - name: upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.os }}
+          path: |
+            /Volumes/mdx*tst/*.log*
+            *.log*
+            tmp.db/*.log*
+          if-no-files-found: ignore
